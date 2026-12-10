@@ -1,0 +1,271 @@
+{
+ "name": "Matius Racing",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "dark",
+    "name": "Negro (principal)"
+   },
+   {
+    "id": "light",
+    "name": "Claro"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "negro-marca",
+    "value": {
+     "dark": "#0e0e0f",
+     "light": "#0e0e0f"
+    },
+    "usage": "Negro de pieza. Fondo principal: el logo oficial es blanco y rojo."
+   },
+   {
+    "name": "rojo-marca",
+    "value": {
+     "dark": "#e0202f",
+     "light": "#e0202f"
+    },
+    "usage": "Rojo de matiusracing.com (botones, enlaces, trazo del logo). Formas, barras y bloques. Sobre negro-marca solo color grande o texto de 32 px o más (3.1:1). Texto encima en on-rojo."
+   },
+   {
+    "name": "blanco-marca",
+    "value": {
+     "dark": "#ffffff",
+     "light": "#ffffff"
+    },
+    "usage": "Blanco del wordmark. Texto principal sobre negro y sobre rojo (6.2:1)."
+   },
+   {
+    "name": "rojo-brillo",
+    "value": {
+     "dark": "#ff4351",
+     "light": "#ff4351"
+    },
+    "usage": "Brillo del rojo: titulares grandes, destellos, velocidad."
+   },
+   {
+    "name": "rojo-profundo",
+    "value": {
+     "dark": "#a8121e",
+     "light": "#a8121e"
+    },
+    "usage": "Sombra del rojo: fondos rojos profundos, degradado del trazo."
+   },
+   {
+    "name": "surface",
+    "value": {
+     "dark": "#0e0e0f",
+     "light": "#ffffff"
+    },
+    "usage": "Fondo: negro en tema Negro, blanco en tema Claro (como la web)."
+   },
+   {
+    "name": "surface-raised",
+    "value": {
+     "dark": "#1a1a1c",
+     "light": "#f4f4f5"
+    },
+    "usage": "Tarjetas y paneles sobre surface."
+   },
+   {
+    "name": "surface-inverse",
+    "value": {
+     "dark": "#ffffff",
+     "light": "#0e0e0f"
+    },
+    "usage": "Bloque invertido."
+   },
+   {
+    "name": "border",
+    "value": {
+     "dark": "#2c2c30",
+     "light": "#e4e4e7"
+    },
+    "usage": "Líneas y divisores."
+   },
+   {
+    "name": "border-strong",
+    "value": {
+     "dark": "#45454b",
+     "light": "#c4c4ca"
+    },
+    "usage": "Bordes con énfasis."
+   },
+   {
+    "name": "ink",
+    "value": {
+     "dark": "#ffffff",
+     "light": "#222222"
+    },
+    "usage": "Texto principal (#222222 es el texto de la web)."
+   },
+   {
+    "name": "ink-muted",
+    "value": {
+     "dark": "#a3a3a9",
+     "light": "#5c5c63"
+    },
+    "usage": "Texto secundario."
+   },
+   {
+    "name": "accent-text",
+    "value": {
+     "dark": "#ff4351",
+     "light": "#c8101e"
+    },
+    "usage": "Texto de acento legible en cada tema."
+   },
+   {
+    "name": "on-rojo",
+    "value": {
+     "dark": "#ffffff",
+     "light": "#ffffff"
+    },
+    "usage": "Texto sobre rojo-marca."
+   },
+   {
+    "name": "focus-ring",
+    "value": {
+     "dark": "#ff4351",
+     "light": "#e0202f"
+    },
+    "usage": "Foco y selección."
+   }
+  ]
+ },
+ "type": {
+  "families": {
+   "display": "Montserrat, \"Arial Black\", sans-serif",
+   "sans": "Lato, \"Helvetica Neue\", Arial, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "display",
+    "styles": [
+     {
+      "name": "display",
+      "fontSize": "88px",
+      "lineHeight": "0.95",
+      "fontWeight": 900,
+      "fontStyle": "italic",
+      "sample": "SIN LÍMITES",
+      "usage": "Palabra fuerte del titular, MAYÚSCULAS, cursiva de velocidad. En ink o rojo-brillo."
+     },
+     {
+      "name": "h1",
+      "fontSize": "48px",
+      "lineHeight": "1",
+      "fontWeight": 800,
+      "usage": "Titulares de pieza, MAYÚSCULAS."
+     },
+     {
+      "name": "dato",
+      "fontSize": "28px",
+      "lineHeight": "1.1",
+      "fontWeight": 800,
+      "sample": "$289.900",
+      "usage": "Cifras, precios y tallas destacados."
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "eyebrow",
+      "fontSize": "28px",
+      "lineHeight": "1",
+      "fontWeight": 700,
+      "letterSpacing": "0.12em",
+      "sample": "MOTOCROSS",
+      "usage": "Línea sobre el titular (categoría)."
+     },
+     {
+      "name": "h2",
+      "fontSize": "20px",
+      "lineHeight": "26px",
+      "fontWeight": 700,
+      "usage": "Subtítulos."
+     },
+     {
+      "name": "body",
+      "fontSize": "18px",
+      "lineHeight": "26px",
+      "fontWeight": 400,
+      "usage": "Texto corrido (18 px como la web)."
+     },
+     {
+      "name": "label",
+      "fontSize": "13px",
+      "lineHeight": "16px",
+      "fontWeight": 700,
+      "letterSpacing": "0.04em",
+      "usage": "Botones y etiquetas."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Ajustes finos."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Entre icono y texto."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Grosor de la barra tricolor separadora; gutter del mosaico de aplicaciones."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Padding de tarjetas y botones."
+   },
+   {
+    "name": "space-6",
+    "value": "24px",
+    "usage": "Entre bloques de una tarjeta."
+   },
+   {
+    "name": "space-12",
+    "value": "48px",
+    "usage": "Márgenes de pieza y entre secciones."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "6px",
+    "usage": "Inputs, chips."
+   },
+   {
+    "name": "radius-md",
+    "value": "14px",
+    "usage": "Tarjetas e imágenes del mosaico de aplicaciones."
+   },
+   {
+    "name": "radius-xl",
+    "value": "64px",
+    "usage": "Esquinas de paneles grandes y el arco de la carta de colores."
+   },
+   {
+    "name": "radius-full",
+    "value": "9999px",
+    "usage": "Botones píldora."
+   }
+  ]
+ }
+}
