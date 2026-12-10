@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        src: url("fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --rojo: #e0202f;
+        --rojo-profundo: #a8121e;
+        --rojo-claro: #ff4351;
+      }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden; background: #0e0e0f;
+        font-family: "Montserrat", sans-serif;
+      }
+      #stage { position: absolute; inset: 0; perspective: 1400px; overflow: hidden; }
+      .bg { position: absolute; inset: 0; opacity: 0; }
+      #bg-light {
+        background: radial-gradient(ellipse 90% 52% at 50% 47%, #f4f4f5 0%, #d8d8db 42%, #8a8a90 78%, #1a1a1c 100%);
+      }
+      #bg-dark {
+        background:
+          radial-gradient(ellipse 70% 40% at 50% 50%, rgba(168, 18, 30, 0.28) 0%, rgba(168, 18, 30, 0.06) 45%, transparent 70%),
+          #000;
+      }
+      #vignette {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 85% 70% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+      }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+      .card {
+        position: absolute; inset: 0; visibility: hidden;
+        display: flex; align-items: center; justify-content: center;
+        transform-style: preserve-3d;
+      }
+      .cam {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        transform-style: preserve-3d; gap: 6px;
+      }
+      .card.replace .cam { position: relative; width: 1080px; height: 600px; }
+      .card.replace .line { position: absolute; }
+      .line {
+        font-weight: 900; line-height: 0.92; letter-spacing: -0.035em; white-space: nowrap;
+        text-transform: uppercase; transform-style: preserve-3d; will-change: transform, filter, opacity;
+      }
+      .line .ch { display: inline-block; transform-style: preserve-3d; }
+      .line.flat { text-shadow: none !important; }
+
+      /* Sobre fondo claro: tinta negra con extrusión gris (efecto 3D). */
+      .line.on-light {
+        color: var(--c, #111014);
+        text-shadow:
+          0 2px 0 #3a3940, 0 4px 0 #4a4950, 0 6px 0 #5a5960, 0 8px 0 #6a6970,
+          0 18px 28px rgba(0, 0, 0, 0.35);
+      }
+      .line.on-light.box {
+        color: #f4f4f6; background: #111014; padding: 0.06em 0.22em 0.1em;
+        text-shadow: none; box-shadow: 0 22px 40px rgba(0, 0, 0, 0.35);
+      }
+      /* Sobre negro: luz propia + extrusión oscura. */
+      .line.on-dark {
+        color: var(--c, #ffffff);
+        text-shadow: 0 3px 0 rgba(0, 0, 0, 0.6), 0 0 22px color-mix(in srgb, var(--c, #fff) 55%, transparent);
+      }
+      .line.on-dark.glow {
+        text-shadow:
+          0 3px 0 rgba(0, 0, 0, 0.6),
+          0 0 18px color-mix(in srgb, var(--c, #fff) 80%, transparent),
+          0 0 64px color-mix(in srgb, var(--c, #fff) 55%, transparent),
+          0 0 140px color-mix(in srgb, var(--c, #fff) 35%, transparent);
+      }
+      .line.on-dark.box {
+        color: #fff; background: var(--c, #fff); padding: 0.06em 0.22em 0.1em; text-shadow: none;
+        box-shadow: 0 0 60px color-mix(in srgb, var(--c, #fff) 55%, transparent);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="__ID__" data-start="0" data-duration="14" data-width="1080" data-height="1920">
+      <div id="stage" data-layout-ignore>
+        <div id="bg-light" class="bg"></div>
+        <div id="bg-dark" class="bg"></div>
+      </div>
+      <div id="vignette" data-layout-ignore></div>
+      <div id="flash" data-layout-ignore></div>
+    </div>
+    <script>
+      // Acto 2 de la versión de 30 s. Tiempo local 0 = segundo 13,0 del reel
+      // (drop). Silencio de la música en local 8,0 y drop final en local 9,0.
+      const ROJO = "#e0202f";
+      window.REEL = {
+        id: "__ID__",
+        duration: 14,
+        // Textos de EJEMPLO con datos que ya son públicos de Matius (ropa y protecciones, disciplinas,
+        // envíos nacionales, conjuntos personalizados cotizados por WhatsApp). Los definitivos los aprueba
+        // Matius; sin precios ni promesas. Sin glow: kb/10 (sin neón).
+        cards: [
+          {
+            t: 0, d: 1, bg: "light", flash: true,
+            cam: { from: { rotationZ: -6, rotationY: 14, scale: 1 }, to: { rotationZ: -2, rotationY: -6, scale: 1.1 } },
+            lines: [
+              { text: "Ropa y", size: 150, enter: "swingR", at: 0 },
+              { text: "protección", size: 120, enter: "slam", box: true, at: 0.5 },
+            ],
+          },
+          {
+            t: 1, d: 1, bg: "light",
+            cam: { from: { rotationZ: 5, rotationY: -12, scale: 1.05 }, to: { rotationZ: 1, rotationY: 8, scale: 1.14 } },
+            lines: [
+              { text: "para quien", size: 120, enter: "swingL", at: 0 },
+              { text: "acelera", size: 190, enter: "flip", at: 0.5, color: "#a8121e" },
+            ],
+          },
+          {
+            t: 2, d: 2, bg: "dark", flash: true,
+            cam: { from: { rotationZ: -4, rotationX: 10, scale: 1 }, to: { rotationZ: 2, rotationX: -4, scale: 1.1 } },
+            lines: [
+              { text: "Motocross", size: 104, enter: "zoom", at: 0 },
+              { text: "BMX y MTB", size: 120, enter: "slam", box: true, color: ROJO, at: 1.0 },
+            ],
+          },
+          {
+            t: 4, d: 1.5, bg: "dark",
+            cam: { from: { rotationY: -16, scale: 0.98 }, to: { rotationY: 8, scale: 1.1 } },
+            lines: [
+              { text: "Ruta", size: 168, enter: "slam", color: ROJO, at: 0 },
+              { text: "y kartismo", size: 96, enter: "rise", at: 0.5 },
+            ],
+          },
+          {
+            t: 5.5, d: 2, bg: "dark", replace: true,
+            cam: { from: { rotationZ: 3, scale: 1 }, to: { rotationZ: -2, scale: 1.12 } },
+            lines: [
+              { text: "Envíos", size: 160, enter: "swingR", at: 0 },
+              { text: "Nacionales", size: 128, enter: "slam", color: ROJO, at: 0.5 },
+              { text: "Cotiza", size: 150, split: true, enter: "drop", chroma: true, at: 1.0 },
+            ],
+          },
+          {
+            t: 7.5, d: 0.5, bg: "light", flash: true,
+            cam: { from: { scale: 1.2 }, to: { scale: 1 } },
+            lines: [{ text: "Acelera", size: 170, enter: "slam", at: 0 }],
+          },
+          {
+            t: 8, d: 1, bg: "dark",
+            cam: { from: { scale: 0.92 }, to: { scale: 1.04 } },
+            lines: [{ text: "¿Listo?", size: 120, enter: "zoom", color: ROJO, at: 0.1 }],
+          },
+          {
+            t: 9, d: 2, bg: "dark", flash: true,
+            cam: { from: { rotationZ: -5, rotationY: 12, scale: 1 }, to: { rotationZ: 2, rotationY: -8, scale: 1.12 } },
+            lines: [
+              { text: "Pon tu", size: 166, enter: "slam", at: 0 },
+              { text: "nombre", size: 130, enter: "swingL", at: 0.5 },
+              { text: "y número", size: 150, enter: "slam", box: true, color: ROJO, at: 1.0 },
+            ],
+          },
+          {
+            t: 11, d: 3, bg: "light", flash: true,
+            cam: { from: { rotationZ: 4, rotationY: -10, scale: 1 }, to: { rotationZ: -1, rotationY: 6, scale: 1.12 } },
+            lines: [
+              { text: "Conjuntos", size: 134, enter: "swingR", at: 0 },
+              { text: "Personalizados", size: 88, enter: "slam", box: true, at: 0.5 },
+              { text: "Nombre · Número · Logos", size: 34, weight: 700, track: 0.06, flat: true, enter: "rise", at: 1.5, color: "#3a3842" },
+            ],
+          },
+        ],
+      };
+    </script>
+    <script src="kinetic.js"></script>
+  </body>
+</html>

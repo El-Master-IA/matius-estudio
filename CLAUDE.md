@@ -16,3 +16,4 @@ el equipo de Matius lo use en su propio Claude. Parte de Master Motion (`UPSTREA
 - Primer paso en un equipo nuevo: `/matius-doctor` (o `bash scripts/doctor.sh`) y `bash scripts/humo.sh`.
 - No se inventan precios, promociones, cifras ni testimonios: los confirma Matius.
 - Remotion exige Company License para empresas de más de 3 personas: Matius debe tenerla (`CREDITOS.md`).
+- Contenido antes de animar: `estrategia-contenido` (qué decir), `guiones-ugc-maestro` (guion), `ganchos-y-retencion` (gancho), `video-director` (storyboard de pantalla), `ad-creative` y `content-humanizer` (copy); lista completa en el README.

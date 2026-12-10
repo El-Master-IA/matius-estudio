@@ -41,6 +41,45 @@ computador con `node scripts/catalogo.mjs --miniaturas --videos` (también acept
 | Anotación | Trazo · Circulo · Recuadro · Flecha · Subrayado · Tachado · Callout · Nodo · AnilloPunteado · Llave · DatoCallout · PasoTracker · Lupa |
 <!-- /catalogo:presets -->
 
+## Skills de contenido
+
+Skills de guion, ganchos, estrategia, copy y video de pantalla. Cada una trae su sección «En Matius Estudio» (marca,
+reglas de no inventar datos, flujo hacia `master-motion` / `mm-plantillas`). Origen y licencias: `CREDITOS.md`.
+
+**Narrativa y storyboard (video de pantalla)**
+
+| Skill | Para qué |
+|---|---|
+| `video-director` | Entrada del video de pantalla de la tienda: reel de 15/30 s o tutorial; arma el guion con tiempos y el orden de trabajo |
+| `kinetic-type` | Tipografía cinética al ritmo de la música y cierre con el logo (HTML + GSAP; HyperFrames opcional) |
+| `tutorial-voice-captions` | Tutorial narrado: voz, tiempos por palabra, subtítulos dinámicos y escenas por paso |
+| `video-assembly` | Montaje final con ffmpeg: música, efectos de `studio/public/sfx-db`, −14 LUFS y cápsulas |
+
+**Guiones y ganchos**
+
+| Skill | Para qué |
+|---|---|
+| `guiones-ugc-maestro` | Guiones de reels, TikToks y anuncios en video, con variantes de gancho y humanización |
+| `ganchos-y-retencion` | Elegir el gancho según nivel de conciencia y objetivo; banco de 320 y ganchos para Matius |
+| `reels-formulas-virales` | Cinco fórmulas de guion corto, banco de ganchos, captions y lead magnets en PDF |
+| `guiones-picantes-generico` | Guiones de opinión y newsjacking con postura calibrada |
+| `analizar-reel-ugc` | Desmenuzar un reel ajeno (estructura, gancho, CTA) y adaptarlo a un guion propio |
+
+**Estrategia y redes**
+
+| Skill | Para qué |
+|---|---|
+| `estrategia-contenido` | Decidir público, ángulo, razón de compra, formato y cierre; armar una serie sin que suene repetida |
+| `historias-instagram` | Secuencias de 5 historias con AIDA, stickers y cierre |
+| `contenido-marca-master` | Ficha de identidad de la marca y qué skill usar según el pedido |
+
+**Copy**
+
+| Skill | Para qué |
+|---|---|
+| `ad-creative` | Textos y variantes de anuncios de pago con límites por plataforma (en inglés; MIT) |
+| `content-humanizer` | Que un texto no suene escrito por IA (en inglés; MIT) |
+
 ## Estructura
 
 ```
@@ -49,7 +88,7 @@ scripts/doctor.sh     revisión del entorno
 scripts/humo.sh       prueba de render de 5 s
 studio/               Remotion: marca de Matius, kit de movimiento, presets, plantillas
 kb/                   criterio de motion (anti-look-IA, tiempos, tipografía, sonido…)
-skills/               director de motion, plantillas y estilo-matius
+skills/               director de motion, plantillas, estilo-matius y skills de contenido
 agents/               analista-referencias y critico-motion
 referentes/matius/    fichas medidas del material de Matius y de la categoría
 trabajo/              material del cliente y temporales (fuera de git)

@@ -9,8 +9,9 @@ Qué se quitó de la copia:
   temporal con Kokoro: dependían del servidor de IA Master Tech y no se entregan a Matius.
 - Las demos, referentes, voces y marca de El Master IA, y la plantilla `glosario-hibrido`.
 - El pipeline de videos de apps (skills `video-director`, `kinetic-type`, `video-assembly` y
-  `tutorial-voice-captions`): dependía de Blender y de la grabación de apps, y traía material de otro cliente. Si F4
-  necesita alinear guion con ASR, se porta `tutorial-voice-captions/scripts/captions.py` sin sus ejemplos.
+  `tutorial-voice-captions`) se quitó de la copia porque dependía de Blender y de la grabación de apps y traía material
+  de otro cliente. Después se reincorporó adaptado a Matius, sin Blender, sin demos ni material de terceros y con los
+  efectos de sonido de `studio/public/sfx-db` en lugar de los audios originales (ver `skills/` y `CREDITOS.md`).
 - Los videos y miniaturas del catálogo (se regeneran con la marca de Matius: `node scripts/catalogo.mjs --miniaturas --videos`).
 - El modo de ejecución remota por VPS (`scripts/host.sh`, `ops/` con Docker y la opción `--vps`): en Matius Estudio todo
   corre en el computador de Matius.
