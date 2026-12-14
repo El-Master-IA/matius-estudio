@@ -191,7 +191,7 @@ Aquí va el material para el estudio de video. El programa está instalado apart
   $Destino
 (no hace falta abrir esa carpeta).
 
-  01 Crudos      Grabaciones sin editar (de José y el equipo) para convertir en reels.
+  01 Crudos      Grabaciones sin editar del equipo para convertir en reels.
   02 Podcast     Episodios completos del podcast.
   03 Productos   Una carpeta por producto: fotos, descripción y, si hay, el video de referencia.
   04 Referentes  Videos o links (en un .txt) de reels que les gustan, para copiar su edición.
